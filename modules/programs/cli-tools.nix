@@ -75,7 +75,7 @@
           lm_sensors
           mlocate
           nftables
-          nvtopPackages.amd
+          nvtop
           parted
           pciutils
         ];
