@@ -184,6 +184,7 @@
               zip
             ]
             ++ lib.optional pkgs.stdenv.hostPlatform.isLinux garage_2
+            ++ lib.optional pkgs.stdenv.hostPlatform.isDarwin mole-cleaner
             ++ [ inputs.sofka.packages.${pkgs.stdenv.hostPlatform.system}.default ];
         };
 

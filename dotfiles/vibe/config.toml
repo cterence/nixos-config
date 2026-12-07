@@ -1,4 +1,4 @@
-active_model = "deepseek-v4-1-flash-1017"
+active_model = "glm-5-3"
 theme = "mistral-dark"
 disable_welcome_banner_animation = false
 autocopy_to_clipboard = true
@@ -30,17 +30,34 @@ applied_migrations = [
     "bash_read_only_defaults_v1",
 ]
 enable_connectors = true
-connectors = [
-    { name = "grafana_bdd0", disabled = false },
-    { name = "argocd_4988", disabled = false },
-    { name = "github_app", disabled = false },
-    { name = "telegram_messenger_fd42", disabled = false },
-]
-models = [
-    { thinking = "high", alias = "zai-glm-5-3-flash" },
-    { thinking = "high", alias = "glm-5-3" },
-    { thinking = "medium", alias = "mistral-large-4-0-3" },
-]
+
+[[connectors]]
+name = "grafana_bdd0"
+disabled = false
+
+[[connectors]]
+name = "argocd_4988"
+disabled = false
+
+[[connectors]]
+name = "github_app"
+disabled = false
+
+[[connectors]]
+name = "telegram_messenger_fd42"
+disabled = false
+
+[[connectors]]
+name = "telegram_3103"
+disabled = false
+
+[[connectors]]
+name = "kubernetes_da6c"
+disabled = false
+
+[[models]]
+thinking = "high"
+alias = "zai-glm-5-3-flash"
 
 [[mcp_servers]]
 name = "grafana"
@@ -146,87 +163,6 @@ sensitive_patterns = []
 
 [tools.bash]
 permission = "ask"
-allowlist = [
-    "/Users/terence/.vibe/*",
-    "/Users/terence/code/*",
-    "/private/tmp/*",
-    "awk",
-    "base64",
-    "basename",
-    "cat",
-    "cd",
-    "comm",
-    "cut",
-    "date",
-    "diff",
-    "dirname",
-    "du",
-    "echo",
-    "fd",
-    "file",
-    "find",
-    "fmt",
-    "fold",
-    "gh --version",
-    "gh issue view",
-    "gh pr list",
-    "gh release list",
-    "gh release view",
-    "gh search code",
-    "gh search commits",
-    "gh search issues",
-    "gh search repos",
-    "git diff",
-    "git log",
-    "git status",
-    "go build",
-    "go test",
-    "go vet",
-    "golangci-lint",
-    "grep",
-    "head",
-    "helm dependency",
-    "helm repo",
-    "helm show",
-    "helm template",
-    "join",
-    "jq",
-    "kubectl describe",
-    "kubectl get",
-    "kubectl logs",
-    "kubectl version",
-    "less",
-    "ls",
-    "md5sum",
-    "mkdir",
-    "more",
-    "nl",
-    "od",
-    "paste",
-    "pwd",
-    "read",
-    "readlink",
-    "rg",
-    "sha1sum",
-    "sha256sum",
-    "shasum",
-    "sort",
-    "stat",
-    "staticcheck",
-    "sum",
-    "tac",
-    "tail",
-    "tar",
-    "timeout",
-    "tr",
-    "tree",
-    "uname",
-    "uniq",
-    "wc",
-    "which",
-    "whoami",
-    "xargs",
-]
 denylist = [
     "gdb",
     "pdb",
@@ -259,6 +195,42 @@ denylist_standalone = [
     "emacs",
     "nano",
     "su",
+]
+allowlist_extra = [
+    "/Users/terence/.vibe/*",
+    "/Users/terence/code/*",
+    "/private/tmp/*",
+    "awk",
+    "base64",
+    "fd",
+    "gh --version",
+    "gh issue view",
+    "gh pr list",
+    "gh release list",
+    "gh release view",
+    "gh search code",
+    "gh search commits",
+    "gh search issues",
+    "gh search repos",
+    "go build",
+    "go test",
+    "go vet",
+    "golangci-lint",
+    "helm dependency",
+    "helm repo",
+    "helm show",
+    "helm template",
+    "kubectl describe",
+    "kubectl get",
+    "kubectl logs",
+    "kubectl version",
+    "mkdir",
+    "read",
+    "rg",
+    "staticcheck",
+    "tar",
+    "timeout",
+    "xargs",
 ]
 
 [tools.ask_user_question]

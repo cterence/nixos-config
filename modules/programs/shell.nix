@@ -137,6 +137,17 @@
                 argocd app diff $1 --grpc-web --local-repo-root $(git rev-parse --show-toplevel) --local $PWD --loglevel warn
               }
 
+              ytmp3 () {
+                yt-dlp -x --audio-format mp3 --audio-quality 0 \
+                  --embed-metadata --embed-chapters \
+                  --embed-thumbnail --convert-thumbnails jpg \
+                  --parse-metadata "%(upload_date>%Y-%m-%d)s:%(meta_date)s" \
+                  --parse-metadata "%(artist,artists,creator,creators,uploader,uploader_id|)s:%(meta_album_artist)s" \
+                  --parse-metadata "%(playlist_title|)s:%(meta_album)s" \
+                  --parse-metadata "%(upload_date>%Y,release_year>%Y|)s:%(meta_originalyear)s" \
+                  "$@"
+              }
+
               ai () {
                 if [[ $# -eq 0 ]]; then
                   echo "usage: ai <question>" >&2
