@@ -1,14 +1,5 @@
 { self, ... }: {
   flake = {
-    overlays.tailscale-gui = _final: prev: {
-      tailscale-gui = prev.tailscale-gui.overrideAttrs {
-        version = "1.98.10";
-        src = prev.fetchurl {
-          url = "https://pkgs.tailscale.com/stable/Tailscale-1.98.10-macos.pkg";
-          hash = "sha256-wur19mCtRaZNG6Q+5yQBAppcsG5tFIxekKmHpvVGvFg=";
-        };
-      };
-    };
     aspects.tailscale = {
       generic =
         { pkgs, ... }:
@@ -33,10 +24,6 @@
       darwin = { pkgs, ... }: {
         imports = [
           self.modules.generic.tailscale
-        ];
-
-        nixpkgs.overlays = [
-          self.overlays.tailscale-gui
         ];
 
         environment.systemPackages = [
