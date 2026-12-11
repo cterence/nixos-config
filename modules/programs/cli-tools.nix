@@ -5,31 +5,11 @@
   ...
 }:
 {
-  flake-file.inputs = {
-    sofka = {
-      url = "github:nklmilojevic/sofka";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        home-manager.follows = "home-manager";
-      };
-    };
-    tailcat = {
-      url = "github:tailscale/tailcat";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-  };
-
   flake.aspects.cli-tools = {
     generic =
       { pkgs, ... }:
       {
-        environment.systemPackages = [
-          # upstream TestLocalDERPMode is flaky (timeout waiting for addr file)
-          (inputs.tailcat.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs {
-            doCheck = false;
-          })
-        ]
-        ++ (
+        environment.systemPackages =
           with pkgs;
           [
             curl
@@ -54,8 +34,7 @@
             whois
             yt-dlp
           ]
-          ++ lib.optional pkgs.stdenv.hostPlatform.isLinux ghostty.terminfo
-        );
+          ++ lib.optional pkgs.stdenv.hostPlatform.isLinux ghostty.terminfo;
       };
 
     nixos =
@@ -136,6 +115,7 @@
               eza
               f3
               fastfetch
+              fast-resume
               fd
               ffmpeg
               gh-dash
@@ -173,7 +153,9 @@
               rclone
               skopeo
               socat
+              sofka
               sops
+              tailcat
               tenv
               tfautomv
               tig
@@ -184,8 +166,7 @@
               zip
             ]
             ++ lib.optional pkgs.stdenv.hostPlatform.isLinux garage_2
-            ++ lib.optional pkgs.stdenv.hostPlatform.isDarwin mole-cleaner
-            ++ [ inputs.sofka.packages.${pkgs.stdenv.hostPlatform.system}.default ];
+            ++ lib.optional pkgs.stdenv.hostPlatform.isDarwin mole-cleaner;
         };
 
         programs = {

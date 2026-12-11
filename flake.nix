@@ -36,7 +36,6 @@
       url = "gitlab:es-de/emulationstation-de/v3.4.1";
       flake = false;
     };
-    fast-resume.url = "github:angristan/fast-resume";
     flake-aspects.url = "github:denful/flake-aspects";
     flake-file.url = "github:denful/flake-file";
     flake-parts.url = "github:hercules-ci/flake-parts";
@@ -134,13 +133,6 @@
       url = "path:./secrets";
       flake = false;
     };
-    sofka = {
-      url = "github:nklmilojevic/sofka";
-      inputs = {
-        home-manager.follows = "home-manager";
-        nixpkgs.follows = "nixpkgs";
-      };
-    };
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -152,10 +144,6 @@
     spf13-go-skills = {
       url = "github:spf13/go-skills";
       flake = false;
-    };
-    tailcat = {
-      url = "github:tailscale/tailcat";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
     taste-skill = {
       url = "github:Leonxlnx/taste-skill";
