@@ -11,6 +11,8 @@
       ];
       # Test: pin to 6.12 LTS to isolate amdgpu regressions in 7.1.x on
       # Navi 23. Remove this line to go back to linuxPackages_latest.
+      # Monitor must stay at 120 Hz: 144 Hz locks amdgpu MCLK at 96 MHz
+      # (game stutter, DS3 issues).
       kernelModules = [
         "kvm-amd"
         "i2c-dev"

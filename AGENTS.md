@@ -5,7 +5,7 @@ Guidance for AI agents working in this repo.
 ## What this is
 
 Personal nix flake managing NixOS and nix-darwin hosts. Uses
-**flake-parts** + **`vic/import-tree`** + **`vic/flake-aspects`**.
+**flake-parts** + **`denful/import-tree`** + **`denful/flake-aspects`**.
 
 - `flake.nix` is **auto-generated — do NOT edit it.** Regenerate with
   `nix run .#write-flake`. Inputs and outputs are declared in-module via
@@ -22,16 +22,13 @@ Personal nix flake managing NixOS and nix-darwin hosts. Uses
 
 ## Key directories
 
-- `modules/hosts/` — per-host config (macbook, homelab2, homelab3,
-  stronghold, free-oracle-arm-1)
-- `modules/programs/` — program aspects (shell, git, docker, cli-tools, etc.)
+- `modules/hosts/` — per-host config; `ls modules/hosts` is the host list
+- `modules/programs/` — program aspects
 - `modules/system/` — system settings and type profiles (base/, types/, settings/)
-- `modules/users/` — per-user aspects (terence)
-- `modules/services/` — service aspects (audio, bluetooth, tailscale, niks3,
-  comin, printing, fingerprint, kopia-sync)
+- `modules/users/` — per-user aspects
+- `modules/services/` — service aspects
 - `modules/containers/` — container configs (gatus docker-compose stack)
-- `modules/overlays/` — nixpkgs overlays (discord pin, emulationstation pin,
-  opencloud-desktop finder-ext skip)
+- `modules/overlays/` — nixpkgs overlays
 - `modules/nix/` — flake-parts bootstrap, home-manager, lib helpers, sops,
   disko, nixos-anywhere, pkgs-by-name
 - `modules/devshells/` — devShells + pre-commit hooks
@@ -40,14 +37,17 @@ Personal nix flake managing NixOS and nix-darwin hosts. Uses
 - `secrets/` — sops-encrypted secret files (flake=false input)
 - `patches/` — local patches applied in devshells (flake=false input)
 
+An aspect that no host reaches through its `includes` chain is dead code.
+Delete the module and its flake input in the same change that disables it.
+
 ## Architecture: flake-aspects
 
 Aspects compose per-host config without host-specific conditionals:
 
-- `flake.aspects.<name>.homeManager` — home-manager module
+- `flake.aspects.<name>.generic` — shared across darwin and nixos
 - `flake.aspects.<name>.darwin` — nix-darwin module
 - `flake.aspects.<name>.nixos` — NixOS module
-- `flake.aspects.<name>.generic` — shared across both darwin and nixos
+- `flake.aspects.<name>.homeManager` — home-manager module
 
 A host (e.g. macbook) lists which aspects to include:
 ```nix
@@ -60,33 +60,40 @@ flake.aspects.macbook = { aspects, ... }: {
 };
 ```
 
+The `includes` chain applies the `generic`, `darwin`, and `nixos` class
+modules to the host automatically. **`homeManager` class modules are NOT
+applied automatically.** They land in `self.modules.homeManager.<aspect>`.
+A host must import them per user:
+
+```nix
+home-manager.users.<user>.imports = [ self.modules.homeManager.<aspect> ];
+```
+
 System types in `modules/system/types/` are themselves aspects that compose
 other aspects. The hierarchy:
 
 ```
 system-minimal → system-default → system-cli → {system-desktop, system-server, system-oracle}
                                               system-macos (standalone)
-system-laptop (leaf, nixos only)
 system-personal (composable extra)
 ```
 
 ## Hosts
 
-| Host                | System           | Type       | Key aspects                                                         | Notes                                                                                                            |
-|---------------------|------------------|------------|---------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------|
-| `macbook`           | `aarch64-darwin` | `mkDarwin` | system-macos, system-desktop, system-personal, terence-desktop, ssh | `stateVersion = 7`                                                                                               |
-| `homelab2`          | `x86_64-linux`   | `mkNixos`  | system-server, k0s (controller), comin, terence-server              | k0s leader at 192.168.1.54                                                                                      |
-| `homelab3`          | `x86_64-linux`   | `mkNixos`  | system-server, k0s (worker, disabled), development, terence-server  | NFS server; k0s-token via sops                                                                                   |
-| `stronghold`        | `x86_64-linux`   | `mkNixos`  | system-desktop, system-personal, comin, terence-desktop             | AMD GPU (RX 6600), kopia-sync; monitor must stay 120 Hz — 144 Hz locks amdgpu MCLK at 96 MHz (game stutter, DS3) |
-| `free-oracle-arm-1` | `aarch64-linux`  | `mkNixos`  | system-oracle, terence-server                                       | disko; WireGuard; Oracle Cloud                                                                                   |
-| `free-oracle-amd-1` | `x86_64-linux`   | `mkNixos`  | system-oracle, terence-server                                       | disko; zramSwap; docker-compose-gatus                                                                            |
-| `free-oracle-amd-2` | `x86_64-linux`   | `mkNixos`  | system-oracle, terence-server                                       | disko; zramSwap                                                                                                  |
+`ls modules/hosts` is the host list. Each host's authoritative aspect list
+is the `includes` block in its `configuration.nix`. Hardware quirks and
+operational caveats live as comments in the host's own files (e.g. the
+stronghold 120 Hz monitor note in `modules/hosts/stronghold/hardware.nix`).
+Read them before touching a host.
 
 ## Adding a new module
 
 1. Create the `.nix` file under `modules/`.
 2. `git add` the file immediately (import-tree needs it in the tree).
 3. Add the aspect name to the relevant host's `includes` list.
+4. If the aspect has a `homeManager` class, also import
+   `self.modules.homeManager.<aspect>` for the host's user (see
+   Architecture).
 
 ## Git workflow
 
@@ -121,8 +128,8 @@ tell the user to apply them so they can review and control the deployment:
 
 ## Verification
 
-- Fastest gate: `nix flake check --all-systems` — evals all 7 hosts plus
-  every system's packages/checks (~1-3 min cold).
+- Fastest gate: `nix flake check --all-systems` — evals every host under
+  `modules/hosts/` plus every system's packages/checks (~1-3 min cold).
 - Single host: `nix eval --raw .#darwinConfigurations.<host>.system.drvPath`
   (or the NixOS equivalent).
 - NixOS hosts can't be cross-built from macOS. Build coverage is CI's job
@@ -139,7 +146,7 @@ tell the user to apply them so they can review and control the deployment:
 
 ## Secrets (sops-nix)
 
-- age-only encryption (no GPG/PGP). Keys in `.sops.yaml` (10 hosts).
+- age-only encryption (no GPG/PGP). One age key per host in `.sops.yaml`.
 - Secret files in `secrets/` (flake=false input, `path:./secrets`).
 - age key locations: NixOS `/home/terence/.config/sops/age/keys.txt`,
   darwin `/Users/terence/.config/sops/age/keys.txt`.
@@ -147,17 +154,15 @@ tell the user to apply them so they can review and control the deployment:
   (`modules/nix/tools/secrets/sops.nix`).
 - sops templates preferred over `cat ${secret.path}` at shell startup.
 - Edit secrets with `sops secrets/<file>.yaml`.
+- When a host is removed, drop its key from `.sops.yaml` and re-encrypt
+  with `sops updatekeys secrets/<file>`.
 
 ## nixpkgs pins
 
 When a package breaks on unstable, pin a known-good nixpkgs commit as a new
-input next to the module that uses it:
-
-| Input                      | Reason                                                                                 | File                                         |
-|----------------------------|----------------------------------------------------------------------------------------|----------------------------------------------|
-| `nixpkgs-discord-darwin`   | macOS Discord corruption (nixpkgs#544338)                                              | `modules/overlays/discord.nix`               |
-| `nixpkgs-emulationstation` | emulationstation-de build break                                                        | `modules/overlays/emulationstation.nix`      |
-| `nixpkgs-kernel`           | amdgpu RDNA2 sclk regression in 7.2.1+ (GPU stuck at low clock under load, stronghold) | `modules/hosts/stronghold/configuration.nix` |
+input next to the module that uses it. Pin inputs are declared and explained
+in the overlay that needs them; find the current ones with
+`grep -rn 'nixpkgs-' modules/`.
 
 Version pins (any historical version of a package, no new input per pin) use
 the `multiverse` flake, driven by the **pins sidecar**:
@@ -183,31 +188,32 @@ Find the last good revision: `nix shell nixpkgs#hydra-check -c hydra-check --cha
 
 ## Custom packages
 
-Auto-discovered by `pkgs-by-name-for-flake-parts` from `packages/`:
+Auto-discovered by `pkgs-by-name-for-flake-parts` from `packages/` —
+`ls packages` is the list. Each `meta.platforms` in `packages/<name>/package.nix`
+is authoritative:
 
-| Package            | Platforms             | Description                                                               |
-|--------------------|-----------------------|---------------------------------------------------------------------------|
-| `todoist-electron` | aarch64/x86_64-darwin | Todoist 9.20.0, patched + re-signed DMG                                   |
-| `iterm2-ai-plugin` | darwin                | iTermAI 1.1 app                                                           |
-| `linear-linux`     | linux                 | Linear desktop app (dpkg + autoPatchelf)                                  |
-| `pinned-sweep`     | all                   | Go CLI sweeping multiverse pins against Hydra (`check` / `apply` / `pin`) |
-| `vibe-desktop`     | aarch64/x86_64-darwin | Mistral Vibe desktop app from the official GCS DMG (undmg)                |
+| Package            | Platforms | Description                                                                  |
+|--------------------|-----------|------------------------------------------------------------------------------|
+| `art`              | darwin    | ART raw image editor, repacked from the upstream DMG                          |
+| `pinned-sweep`     | all       | Go CLI sweeping multiverse pins against Hydra (`check` / `apply` / `pin`)     |
+| `todoist-electron` | darwin    | Todoist, patched + re-signed DMG                                              |
+| `vibe-desktop`     | darwin    | Mistral Vibe desktop app from the official GCS DMG (undmg)                    |
 
 Exposed as `.#<name>` and via `pkgs.local.<name>` overlay.
 
 ### Updating custom packages
 
-`.github/workflows/update-packages.yml` runs daily (00:30 UTC) and opens
-automerge PRs per platform with `nix-update --flake --build`:
+`.github/workflows/update-packages.yml` runs daily (00:30 UTC) and opens an
+automerge PR with `nix-update --flake --build`:
 
-| Package            | Version source                                            |
-|--------------------|----------------------------------------------------------|
+| Package            | Version source                                             |
+|--------------------|-----------------------------------------------------------|
 | `vibe-desktop`     | GCS bucket JSON list API (highest semver `vibe-X.Y.Z.dmg`) |
-| `todoist-electron` | `latest-mac.yml` electron-updater appcast                  |
-| `art`, `linear-linux` | GitHub releases (nix-update auto-detect)                |
+| `todoist-electron` | `latest-mac.yml` electron-updater appcast                 |
+| `art`              | GitHub releases (nix-update auto-detect)                  |
 
 Skipped by CI (no version feed; bump manually with `--version <X.Y.Z>`):
-`iterm2-ai-plugin`, `pinned-sweep`.
+`pinned-sweep`.
 
 Use the upstream nix-update, not `nixpkgs#nix-update`: 1.16.0 (pinned
 nixpkgs) fails with "No such file or directory" because it passes an
@@ -238,10 +244,16 @@ vibe, edit `modules/programs/skills.nix`:
 ## Dotfiles
 
 Raw non-nix files in `dotfiles/` (flake=false, `path:./dotfiles`), sourced
-declaratively via `inputs.dotfiles` in modules. Used for: `.p10k.zsh`,
-ghostty config, `.XCompose`, k9s plugins, skopeo policy, vibe config and
-hooks.
+declaratively via `inputs.dotfiles`. Every file in it is referenced by a
+module — `grep -rn 'inputs.dotfiles' modules` finds the consumer of any
+file.
 
 ## Maintaining this file
 
-Keep this file up to date as the repo evolves.
+- The tree wins over this file. When they disagree, trust the tree, then
+  fix this file.
+- Keep only facts that outlive refactors: mechanisms, conventions,
+  workflows. For volatile facts (host lists, aspect lists, inputs,
+  packages, counts), write the command that prints them.
+- Host and package specifics belong next to the code they describe — as
+  comments in the host file or overlay — not here.
