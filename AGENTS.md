@@ -33,6 +33,7 @@ Personal nix flake managing NixOS and nix-darwin hosts. Uses
   disko, nixos-anywhere, pkgs-by-name
 - `modules/devshells/` — devShells + pre-commit hooks
 - `packages/` — custom packages (pkgs-by-name-for-flake-parts)
+- `skills/` — repo-local vibe skills (`path:./skills` flake input)
 - `dotfiles/` — raw non-nix config via `path:./dotfiles` flake input
 - `secrets/` — sops-encrypted secret files (flake=false input)
 - `patches/` — local patches applied in devshells (flake=false input)
@@ -164,25 +165,10 @@ input next to the module that uses it. Pin inputs are declared and explained
 in the overlay that needs them; find the current ones with
 `grep -rn 'nixpkgs-' modules/`.
 
-Version pins (any historical version of a package, no new input per pin) use
-the `multiverse` flake, driven by the **pins sidecar**:
-
-- `modules/pins.nix` is the single source of truth: `flake.pins` with
-  `darwin` / `nixos` classes, each pin `{ version, revision?, tracker, reason }`.
-  Machine-managed by `pinned-sweep apply` — regenerate, don't hand-edit.
-  Version pins resolve to the newest nixpkgs revision shipping that version;
-  when a pinned version still fails (deps relocked without a version bump),
-  `pinned-sweep pin` freezes it with `revision` — a multiverse date selector
-  pinned to the last good Hydra build — until the package goes green on
-  unstable again.
-- The overlay is wired once in `modules/system/types/base/system-minimal.nix`
-  (darwin/nixos classes); modules just use `pkgs.<pkg>` and never mention
-  pins. Home-manager follows via `useGlobalPkgs`.
-- `pinned-sweep` (see Custom packages) sweeps pins against Hydra's
-  `nixpkgs/unstable` builds daily (jobs in `.github/workflows/update-flake.yml`):
-  green pins are dropped, red closure packages are pinned at their last good
-  version, both via an automerge PR. `build.yml`'s eval job gates the build
-  matrix on Hydra-failed closure packages.
+The pin/unpin workflow is the `pin-unstable-package` skill (`skills/`,
+installed for vibe): find the last green Hydra build, resolve its nixpkgs
+revision, add a `modules/overlays/<pkg>.nix` pin, verify, and remove the
+pin when unstable is green again.
 
 Find the last good revision: `nix shell nixpkgs#hydra-check -c hydra-check --channel unstable <pkg>`.
 
@@ -195,7 +181,6 @@ is authoritative:
 | Package            | Platforms | Description                                                                  |
 |--------------------|-----------|------------------------------------------------------------------------------|
 | `art`              | darwin    | ART raw image editor, repacked from the upstream DMG                          |
-| `pinned-sweep`     | all       | Go CLI sweeping multiverse pins against Hydra (`check` / `apply` / `pin`)     |
 | `todoist-electron` | darwin    | Todoist, patched + re-signed DMG                                              |
 | `vibe-desktop`     | darwin    | Mistral Vibe desktop app from the official GCS DMG (undmg)                    |
 
@@ -211,9 +196,6 @@ automerge PR with `nix-update --flake --build`:
 | `vibe-desktop`     | GCS bucket JSON list API (highest semver `vibe-X.Y.Z.dmg`) |
 | `todoist-electron` | `latest-mac.yml` electron-updater appcast                 |
 | `art`              | GitHub releases (nix-update auto-detect)                  |
-
-Skipped by CI (no version feed; bump manually with `--version <X.Y.Z>`):
-`pinned-sweep`.
 
 Use the upstream nix-update, not `nixpkgs#nix-update`: 1.16.0 (pinned
 nixpkgs) fails with "No such file or directory" because it passes an
@@ -240,6 +222,9 @@ vibe, edit `modules/programs/skills.nix`:
 4. Verify eval: `nix eval --raw .#darwinConfigurations.macbook.system.drvPath`
    (exercises the `readDir` behind `flatten`), then
    `nix flake check --all-systems`.
+
+Repo-local skills live in `skills/` (`path:./skills` input); add the
+directory, `git add` it, and add the catalog entry.
 
 ## Dotfiles
 

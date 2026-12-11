@@ -2,8 +2,8 @@
   flake.aspects.desktop-apps = {
     darwin = { config, lib, ... }: {
       nixpkgs.overlays = [
-        self.overlays.discord-pinned
         self.overlays.opencloud-desktop
+        self.overlays.picard-pinned
       ];
 
       services.skhd = {
@@ -42,6 +42,7 @@
             with pkgs;
             [
               darktable
+              discord
               localsend
               obsidian
               opencloud-desktop
@@ -54,7 +55,6 @@
               audacity
               appimage-run
               calibre
-              discord
               gpu-screen-recorder
               libreoffice-stable
               qemu

@@ -577,21 +577,6 @@
         "type": "github"
       }
     },
-    "multiverse": {
-      "locked": {
-        "lastModified": 1796880644,
-        "narHash": "sha256-6e5+6cEHHaebkTLTQ5Khmu4aD3zZOhnbmK2aqK8etoM=",
-        "owner": "fzakaria",
-        "repo": "nixpkgs-multiverse",
-        "rev": "0b726a55d5fd603a6e75554c2db264262dd815cc",
-        "type": "github"
-      },
-      "original": {
-        "owner": "fzakaria",
-        "repo": "nixpkgs-multiverse",
-        "type": "github"
-      }
-    },
     "niks3": {
       "inputs": {
         "nixpkgs": [
@@ -795,22 +780,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-discord-darwin": {
-      "locked": {
-        "lastModified": 1780365719,
-        "narHash": "sha256-QfWfccTN+70ZQ4m2qlU9PiKfz2Yppq94058iJyARNwc=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "ffa10e26ae11d676b2db836259889f1f571cb14f",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "ffa10e26ae11d676b2db836259889f1f571cb14f",
-        "type": "github"
-      }
-    },
     "nixpkgs-emulationstation": {
       "locked": {
         "lastModified": 1747902034,
@@ -854,6 +823,22 @@
       "original": {
         "owner": "nix-community",
         "repo": "nixpkgs.lib",
+        "type": "github"
+      }
+    },
+    "nixpkgs-picard-darwin": {
+      "locked": {
+        "lastModified": 1795711849,
+        "narHash": "sha256-5XI2oQ3T7H/AbubwUmUFFVsXbPCbY/0mNxjlICLPidk=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "5debd223fced1ca9c9e5d20d59f96b7144a25489",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "5debd223fced1ca9c9e5d20d59f96b7144a25489",
         "type": "github"
       }
     },
@@ -1106,7 +1091,6 @@
         "llm-agents": "llm-agents",
         "mac-app-util": "mac-app-util",
         "mattpocock-skills": "mattpocock-skills",
-        "multiverse": "multiverse",
         "niks3": "niks3",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
@@ -1114,8 +1098,8 @@
         "nixos-anywhere": "nixos-anywhere",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_6",
-        "nixpkgs-discord-darwin": "nixpkgs-discord-darwin",
         "nixpkgs-emulationstation": "nixpkgs-emulationstation",
+        "nixpkgs-picard-darwin": "nixpkgs-picard-darwin",
         "packages": "packages",
         "paperasse-skills": "paperasse-skills",
         "patches": "patches",
@@ -1125,6 +1109,7 @@
         "pre-commit-hooks": "pre-commit-hooks_2",
         "rea-skills": "rea-skills",
         "secrets": "secrets",
+        "skills": "skills",
         "sops-nix": "sops-nix",
         "spf13-cli-style-skills": "spf13-cli-style-skills",
         "spf13-go-skills": "spf13-go-skills",
@@ -1142,6 +1127,18 @@
       },
       "original": {
         "path": "./secrets",
+        "type": "path"
+      },
+      "parent": []
+    },
+    "skills": {
+      "flake": false,
+      "locked": {
+        "path": "./skills",
+        "type": "path"
+      },
+      "original": {
+        "path": "./skills",
         "type": "path"
       },
       "parent": []
