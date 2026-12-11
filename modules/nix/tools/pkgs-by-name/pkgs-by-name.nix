@@ -29,8 +29,8 @@ in
   #
   # pkgs-by-name-for-flake-parts exposes every package under `packages` for
   # every system with no `meta.platforms` filtering, which makes
-  # `nix flake check` trip on the platform assert (e.g. linear-linux on
-  # darwin). Restrict each system's `packages` output (and the `local`
+  # `nix flake check` trip on the platform assert (e.g. todoist-electron on
+  # linux). Restrict each system's `packages` output (and the `local`
   # overlay below) to packages the current system can actually build.
   perSystem =
     {

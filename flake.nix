@@ -12,10 +12,6 @@
       url = "github:JuliusBrussee/caveman";
       flake = false;
     };
-    comin = {
-      url = "github:nlewo/comin";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     cursor-plugins = {
       url = "github:cursor/plugins";
       flake = false;
