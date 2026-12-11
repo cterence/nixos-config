@@ -4,7 +4,13 @@
 _:
 let
   pins = {
-    darwin = { };
+    darwin = {
+      picard = {
+        version = "3.0.5";
+        tracker = "";
+        reason = "3.0.6 fails on aarch64-darwin (auto-pinned after failed build, see https://hydra.nixos.org/build/355684598)";
+      };
+    };
     nixos = { };
   };
 in
