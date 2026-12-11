@@ -4,6 +4,7 @@
       nixpkgs.overlays = [
         self.overlays.discord-pinned
         self.overlays.opencloud-desktop
+        self.overlays.picard-pinned
       ];
 
       services.skhd = {

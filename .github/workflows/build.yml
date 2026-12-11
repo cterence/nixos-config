@@ -45,38 +45,6 @@ jobs:
           nix flake check --all-systems --no-build --option access-tokens github.com=${{ steps.generate-token.outputs.token }} --extra-access-tokens gitlab.com=PAT:${{ secrets.GITLAB_TOKEN }}
           # darwinConfigurations only gets a shallow check from flake check
           nix eval --raw .#darwinConfigurations.macbook.system.drvPath >/dev/null
-      # Fail fast before the build matrix spins up: if a package a host would
-      # actually build (cache miss) is already failing on Hydra, the local
-      # build will fail too. The daily sweep in update-flake.yml auto-pins
-      # such packages at their last good version. The timeout keeps a slow
-      # Hydra from cancelling the whole eval job: the gate fails open.
-      - name: Gate on Hydra-failed packages
-        id: gate
-        run: |
-          if ! nix run \
-            --option access-tokens github.com=${{ steps.generate-token.outputs.token }} \
-            --extra-access-tokens gitlab.com=PAT:${{ secrets.GITLAB_TOKEN }} \
-            .#pinned-sweep -- check \
-            --closure stronghold=nixosConfigurations.stronghold.config.system.build.toplevel \
-            --closure homelab2=nixosConfigurations.homelab2.config.system.build.toplevel \
-            --closure homelab3=nixosConfigurations.homelab3.config.system.build.toplevel \
-            --closure free-oracle-arm-1=nixosConfigurations.free-oracle-arm-1.config.system.build.toplevel:aarch64-linux \
-            --closure macbook=darwinConfigurations.macbook.system \
-            --timeout 10m --json --report-out "$RUNNER_TEMP/gate-report.md" \
-            > "$RUNNER_TEMP/gate-verdict.json"; then
-            # Empty/partial redirect target: never let it reach the pin job.
-            rm -f "$RUNNER_TEMP/gate-verdict.json"
-            cat "$RUNNER_TEMP/gate-report.md" >> "$GITHUB_STEP_SUMMARY" || true
-            exit 1
-          fi
-          cat "$RUNNER_TEMP/gate-report.md" >> "$GITHUB_STEP_SUMMARY"
-      - name: Upload gate verdict
-        if: failure()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: gate-verdict
-          path: ${{ runner.temp }}/gate-verdict.json
-          if-no-files-found: ignore
   build:
     needs: eval
     env:
@@ -243,68 +211,3 @@ jobs:
             const header = '# ${{ matrix.host }}'
             const body = await readFile('${{ runner.temp }}/${{ env.PR_JOB_SUMMARY }}', { encoding: 'utf8' })
             await comment({ github, context, header, body })
-
-  # A failed build is itself the verdict: extract the failing derivations
-  # from the build log and pin them at their last good Hydra version, so a
-  # broken nixpkgs bump can't stall its lock PR behind a manual fix. A failed
-  # gate (Hydra already knows the drv is red) carries the same information in
-  # its verdict.
-  pin:
-    name: Pin failing packages
-    needs: [eval, build]
-    if: >-
-      ${{ always() &&
-      (needs.eval.result == 'failure' || needs.build.result == 'failure') }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: write
-      pull-requests: write
-    concurrency:
-      group: pinned-sweep-apply
-      cancel-in-progress: false
-    steps:
-      - name: Checkout main
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          ref: main
-      - name: Generate Github app token
-        id: generate-token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
-        with:
-          client-id: ${{ secrets.APP_CLIENT_ID }}
-          private-key: ${{ secrets.APP_PRIVATE_KEY }}
-          owner: ${{ github.repository_owner }}
-      - uses: NixOS/nix-installer-action@525a109640dd0e2661aece85cabc342927c86c4e # v1
-      - name: Download build logs
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
-        continue-on-error: true
-        with:
-          pattern: build-log-*
-          path: ${{ runner.temp }}/logs
-      - name: Download gate verdict
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
-        continue-on-error: true
-        with:
-          pattern: gate-verdict
-          path: ${{ runner.temp }}/logs
-      - name: Pin failing packages
-        env:
-          GH_TOKEN: ${{ steps.generate-token.outputs.token }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-        run: |
-          git config user.name "pinned-sweep[bot]"
-          git config user.email "pinned-sweep[bot]@users.noreply.github.com"
-          if [ -f "$RUNNER_TEMP/logs/gate-verdict.json" ]; then
-            nix run \
-              --option access-tokens github.com=${{ steps.generate-token.outputs.token }} \
-              .#pinned-sweep -- pin --from-verdict "$RUNNER_TEMP/logs/gate-verdict.json" --pr
-          fi
-          shopt -s nullglob
-          for log in "$RUNNER_TEMP"/logs/build-*.log; do
-            system="${log##*build-}"
-            system="${system%.log}"
-            nix run \
-              --option access-tokens github.com=${{ steps.generate-token.outputs.token }} \
-              .#pinned-sweep -- pin --from-log "$log" --system "$system" --pr
-          done

@@ -68,7 +68,6 @@
       url = "github:mattpocock/skills";
       flake = false;
     };
-    multiverse.url = "github:fzakaria/nixpkgs-multiverse";
     niks3 = {
       url = "github:Mic92/niks3";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -93,6 +92,7 @@
     nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz";
     nixpkgs-discord-darwin.url = "github:nixos/nixpkgs/ffa10e26ae11d676b2db836259889f1f571cb14f";
     nixpkgs-emulationstation.url = "github:nixos/nixpkgs/845134719941b3a2087842eae23e521d67e35ad5";
+    nixpkgs-picard-darwin.url = "github:nixos/nixpkgs/5debd223fced1ca9c9e5d20d59f96b7144a25489";
     packages = {
       url = "path:./packages";
       flake = false;
@@ -127,6 +127,10 @@
     };
     secrets = {
       url = "path:./secrets";
+      flake = false;
+    };
+    skills = {
+      url = "path:./skills";
       flake = false;
     };
     sops-nix = {

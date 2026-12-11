@@ -60,6 +60,10 @@
       flake = false;
       url = "github:cursor/plugins";
     };
+    skills = {
+      flake = false;
+      url = "path:./skills";
+    };
     trailofbits-skills = {
       flake = false;
       url = "github:trailofbits/skills";
@@ -258,6 +262,11 @@
     {
       name = "asd-ste100";
       source = "${inputs.asd-ste100-skills}";
+      agents = [ "vibe" ];
+    }
+    {
+      name = "pin-unstable-package";
+      source = "${inputs.skills}/pin-unstable-package";
       agents = [ "vibe" ];
     }
   ];
