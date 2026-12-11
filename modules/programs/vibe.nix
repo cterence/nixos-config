@@ -49,22 +49,6 @@
     {
       home = {
         activation.vibe-config = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-          LIVE="$HOME/.vibe/config.toml"
-          REPO="$HOME/${
-            if pkgs.stdenv.hostPlatform.isDarwin then "nix-darwin" else "nixos-config"
-          }/dotfiles/vibe/config.toml"
-
-          if [ -f "$LIVE" ]; then
-            # Vibe owns the live config; mirror its changes back into the repo
-            # dotfile so the working tree tracks what vibe writes.
-            mkdir -p "$(dirname "$REPO")"
-            cat "$LIVE" > "$REPO"
-          elif [ -f "${inputs.dotfiles}/vibe/config.toml" ]; then
-            # Fresh install with no live config yet: seed from the built-in dotfile.
-            mkdir -p "$(dirname "$LIVE")"
-            cat "${inputs.dotfiles}/vibe/config.toml" > "$LIVE"
-          fi
-
           # Install the shared agent instructions (repo-owned, one-way copy).
           cat "${inputs.dotfiles}/AGENTS.md" > "$HOME/.vibe/AGENTS.md"
         '';
