@@ -6,12 +6,12 @@
 }:
 
 let
-  version = "1.26.11";
+  version = "1.26.12";
 
   sources = {
     aarch64-darwin = {
       url = "https://github.com/artraweditor/ART/releases/download/${version}/ART-${version}_macOS-15.8_arm64.dmg";
-      hash = "sha256-wO7CeUiLOQls6JMJGYPC2yBjvnGuaXU614pSlr0GiEk=";
+      hash = "sha256-uLo7v4aM2ofCPxjX5GBJVWkuDTGUS3NDCHKogQh9RJA=";
       dir = "ART-${version}_macOS-15.8_arm64";
     };
     x86_64-darwin = {

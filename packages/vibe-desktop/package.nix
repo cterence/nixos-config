@@ -7,11 +7,11 @@
 
 stdenvNoCC.mkDerivation rec {
   pname = "vibe-desktop";
-  version = "1.6.0";
+  version = "1.9.0";
 
   src = fetchurl {
     url = "https://storage.googleapis.com/mistralai-ci-desktop-app/vibe-${version}.dmg";
-    hash = "sha256-vqN0MpaF6G0vv/pr8XxWzjVY6HtfkZ1JSClwX/gxa3I=";
+    hash = "sha256-r8ei9+OCla7Wbcd9nkUpMelNTt/9NxZgxTiwMY7S8Hs=";
   };
 
   nativeBuildInputs = [ undmg ];
