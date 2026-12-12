@@ -161,7 +161,7 @@
                 echo "Syncing repository: $REPO_REMOTE_PATH to $REPO_LOCAL_PATH"
                 ${pkgs.kopia}/bin/kopia repository sync-to filesystem \
                     --path="$REPO_LOCAL_PATH" \
-                    --parallel="32" \
+                    --parallel="2" \
                     --delete
 
                 # Disconnect Kopia from the repository to avoid conflicts
