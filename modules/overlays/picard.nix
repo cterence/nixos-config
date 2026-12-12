@@ -7,6 +7,6 @@
 
   # Applied only in the darwin class of desktop-apps, so no platform guard.
   flake.overlays.picard-pinned = _final: prev: {
-    picard = (import inputs.nixpkgs-picard-darwin { system = prev.stdenv.hostPlatform.system; }).picard;
+    inherit (import inputs.nixpkgs-picard-darwin { inherit (prev.stdenv.hostPlatform) system; }) picard;
   };
 }

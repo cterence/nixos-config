@@ -50,6 +50,7 @@
               signal-desktop
               supersonic
               qbittorrent
+              vikunja-desktop
             ]
             ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
               audacity
