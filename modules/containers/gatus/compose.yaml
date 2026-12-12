@@ -1,6 +1,6 @@
 services:
   traefik:
-    image: "traefik:v3.7@sha256:8771d62653c04d3de87c50268eae1a37506c4b3e70fa7a16cd2bfb5e45c38ee3"
+    image: "traefik:v3.8@sha256:dfa0119fead67882b18e8395ddd0087434c2a7a4bd09352c5bc363072d4075ba"
     container_name: "traefik"
     restart: always
     command:
