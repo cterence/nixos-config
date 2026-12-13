@@ -72,6 +72,14 @@ jobs:
           # No --version: nix-update auto-detects the latest GitHub release.
           nix run github:Mic92/nix-update -- art --flake --build \
             || { git checkout -- packages/art/package.nix; echo "::warning title=art::nix update failed, package skipped"; }
+      - name: Update vicu
+        env:
+          GITHUB_TOKEN: ${{ steps.generate-token.outputs.token }}
+          NIX_CONFIG: access-tokens = github.com=${{ steps.generate-token.outputs.token }}
+        run: |
+          # No --version: nix-update auto-detects the latest GitHub release.
+          nix run github:Mic92/nix-update -- vicu --flake --build \
+            || { git checkout -- packages/vicu/package.nix; echo "::warning title=vicu::nix update failed, package skipped"; }
       - name: Commit and open PR
         env:
           GH_TOKEN: ${{ steps.generate-token.outputs.token }}
