@@ -183,7 +183,7 @@ is authoritative:
 | `art`              | darwin    | ART raw image editor, repacked from the upstream DMG                          |
 | `todoist-electron` | darwin    | Todoist, patched + re-signed DMG                                              |
 | `vibe-desktop`     | darwin    | Mistral Vibe desktop app from the official GCS DMG (undmg)                    |
-| `vicu`             | darwin (arm64) | Vicu, Vikunja desktop client from the upstream release DMG (undmg)        |
+| `vicu`             | darwin (arm64), linux (x86_64) | Vicu, Vikunja desktop client from upstream release DMG/AppImage |
 
 Exposed as `.#<name>` and via `pkgs.local.<name>` overlay.
 
@@ -197,7 +197,7 @@ automerge PR with `nix-update --flake --build`:
 | `vibe-desktop`     | GCS bucket JSON list API (highest semver `vibe-X.Y.Z.dmg`) |
 | `todoist-electron` | `latest-mac.yml` electron-updater appcast                 |
 | `art`              | GitHub releases (nix-update auto-detect)                  |
-| `vicu`             | GitHub releases (nix-update auto-detect)                  |
+| `vicu`             | GitHub releases (nix-update auto-detect; AppImage hash via the linux CI job) |
 
 Use the upstream nix-update, not `nixpkgs#nix-update`: 1.16.0 (pinned
 nixpkgs) fails with "No such file or directory" because it passes an

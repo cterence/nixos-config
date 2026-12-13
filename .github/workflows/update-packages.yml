@@ -78,8 +78,66 @@ jobs:
           NIX_CONFIG: access-tokens = github.com=${{ steps.generate-token.outputs.token }}
         run: |
           # No --version: nix-update auto-detects the latest GitHub release.
+          # Bumps the version and the darwin DMG hash; the linux job below
+          # refreshes the AppImage hash for the new version.
           nix run github:Mic92/nix-update -- vicu --flake --build \
             || { git checkout -- packages/vicu/package.nix; echo "::warning title=vicu::nix update failed, package skipped"; }
+  linux:
+    name: Update linux packages
+    needs: darwin
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Generate Github app token
+        id: generate-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
+        client-id: ${{ secrets.APP_CLIENT_ID }}
+        private-key: ${{ secrets.APP_PRIVATE_KEY }}
+        owner: ${{ github.repository_owner }}
+      - uses: NixOS/nix-installer-action@525a109640dd0e2661aece85cabc342927c86c4e # v1
+      - name: Update vicu
+        env:
+          GITHUB_TOKEN: ${{ steps.generate-token.outputs.token }}
+          NIX_CONFIG: access-tokens = github.com=${{ steps.generate-token.outputs.token }}
+        run: |
+          # Continue on the darwin job's branch so the version it bumped is
+          # picked up here.
+          git fetch origin update-packages-darwin --depth=1 \
+            && git checkout update-packages-darwin \
+            || echo "no update branch yet, staying on main"
+          # The version is already bumped by the darwin job (--version skip);
+          # nix-update cannot see the AppImage hash through the extracted src,
+          # so refresh it through the passthru via --custom-dep. --build gates
+          # the bump on the linux package actually building.
+          nix run github:Mic92/nix-update -- vicu --flake --build --version skip --custom-dep appimage \
+            || { git checkout origin/main -- packages/vicu/package.nix 2>/dev/null || git checkout -- packages/vicu/package.nix; echo "::warning title=vicu-linux::nix update failed, package skipped"; }
+      - name: Commit and open PR
+        env:
+          GH_TOKEN: ${{ steps.generate-token.outputs.token }}
+        run: |
+          if [ -z "$(git diff --name-only)" ]; then
+            echo "All linux packages are up to date."
+            exit 0
+          fi
+          git config user.name "nix-update[bot]"
+          git config user.email "nix-update[bot]@users.noreply.github.com"
+          git add packages/
+          git commit -m "chore(packages): update linux apps"
+          gh auth setup-git
+          git push --force origin HEAD:update-packages-darwin
+          body="Automated nix-update run. Every bump was built (\`--build\`) on a macos or ubuntu runner before this PR was opened.
+
+          $(git show --stat --format= HEAD)"
+          if gh pr view update-packages-darwin >/dev/null 2>&1; then
+            gh pr edit update-packages-darwin --body "$body"
+          else
+            gh pr create --title "chore(packages): update apps" --body "$body" --label automated --label automerge
+          fi
       - name: Commit and open PR
         env:
           GH_TOKEN: ${{ steps.generate-token.outputs.token }}
