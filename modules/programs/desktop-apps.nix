@@ -68,6 +68,7 @@
               pkgs.local.art
               pkgs.local.todoist-electron
               pkgs.local.vibe-desktop
+              pkgs.local.vicu
             ];
           file = {
             ghostty = {
