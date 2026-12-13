@@ -51,6 +51,7 @@
               supersonic
               qbittorrent
               vikunja-desktop
+              pkgs.local.vicu
             ]
             ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
               audacity
@@ -68,7 +69,6 @@
               pkgs.local.art
               pkgs.local.todoist-electron
               pkgs.local.vibe-desktop
-              pkgs.local.vicu
             ];
           file = {
             ghostty = {
