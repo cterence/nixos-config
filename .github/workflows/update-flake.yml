@@ -3,7 +3,8 @@ name: Update flake
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 0 * * *"
+    # 02:17 UTC: GitHub delays cron most at the top of the hour.
+    - cron: "17 2 * * *"
 
 jobs:
   lockfile:
