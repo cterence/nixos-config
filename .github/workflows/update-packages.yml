@@ -5,8 +5,8 @@ name: Update packages
 on:
   workflow_dispatch:
   schedule:
-    # After the lockfile/sweep workflows (00:00 UTC) to avoid overlap.
-    - cron: "30 0 * * *"
+    # 02:47 UTC: after update-flake (02:17 UTC) to avoid overlap, and off the hour.
+    - cron: "47 2 * * *"
 
 jobs:
   darwin:
