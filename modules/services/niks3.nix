@@ -26,6 +26,7 @@
           enable = true;
           serverUrl = "https://niks3.terence.cloud";
           authTokenFile = config.sops.secrets.niks3-api-token.path;
+          verifyS3Integrity = true;
         };
       };
 
