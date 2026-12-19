@@ -26,11 +26,11 @@
     "asd-ste100-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1797467020,
-        "narHash": "sha256-xUohwk+tf5jZzgi6RKG8/NhC5aKJn3EEqAnHSO9wYAk=",
+        "lastModified": 1797641366,
+        "narHash": "sha256-aaXwotBrRkEGizQLo53c6UM2LKHxLmb+0COpm56z9cg=",
         "owner": "danyuchn",
         "repo": "asd-ste100-skill",
-        "rev": "3ff5599c02129656008d3775dbbb53dba60873f8",
+        "rev": "c2e068569684c6504d759b037529a4d08ae70888",
         "type": "github"
       },
       "original": {
@@ -125,11 +125,11 @@
     "cursor-plugins": {
       "flake": false,
       "locked": {
-        "lastModified": 1797575526,
-        "narHash": "sha256-8AVr0ZDoXTqlDlF6L3sZq2XqU4Z7tNCksKqmeBhYA0Q=",
+        "lastModified": 1797638625,
+        "narHash": "sha256-q23iUMsQow7mvtnvasLre9sVcGSWfmkYRGp0W15bEe0=",
         "owner": "cursor",
         "repo": "plugins",
-        "rev": "6ddd43568b1b1629fa4a51a7e834324e8fae88eb",
+        "rev": "37a77f767cd0a409a746e00bff005f6a9166d218",
         "type": "github"
       },
       "original": {
@@ -427,11 +427,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797414674,
-        "narHash": "sha256-thQ5ByiHf5zinfMJowaRq2KdJ9BIi/bqYUQ6l2/ZwkY=",
+        "lastModified": 1797631142,
+        "narHash": "sha256-c9rrvbLgGgexQwot/5DPVymKy+qTZk0YuGo+g38OV9I=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "e101d9a9c6366e12006d2e540d8491b6396fe568",
+        "rev": "6249d08823f93dc35cb6fdfaeab58acce9de216a",
         "type": "github"
       },
       "original": {
@@ -449,11 +449,11 @@
         "pre-commit-hooks": "pre-commit-hooks"
       },
       "locked": {
-        "lastModified": 1797568457,
-        "narHash": "sha256-0/kW3mKS7wAQRv/Lv8zGCSyaJ5zkTJqwnEnf1pwJwf0=",
+        "lastModified": 1797648405,
+        "narHash": "sha256-4w3bTsmhbEIeYJh8fbLtxT7w7ACn2LwjPAYhO4t5csc=",
         "owner": "cterence",
         "repo": "homelab-gitops",
-        "rev": "384214b5ae4a0a513ea950efc469b78913d06f2e",
+        "rev": "449ac38a4aabf45596c06fa3602ea5ca7b5527c0",
         "type": "github"
       },
       "original": {
@@ -523,11 +523,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1797581322,
-        "narHash": "sha256-uUCIGKQN+TQMUy4Jtb6JEgYAVESYYulupYQ6CAyMM+Y=",
+        "lastModified": 1797663819,
+        "narHash": "sha256-cQbZxbu6cJGkExNsRvqoEcH/hxOPdI7Jk0NE3+q9VH4=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "70f3595a78890782418834d41e53d0f55354e067",
+        "rev": "9cfd562e3d368676edeae75825e4fc20cdb86357",
         "type": "github"
       },
       "original": {
@@ -564,11 +564,11 @@
     "mattpocock-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1797499423,
-        "narHash": "sha256-DyMKTrOgl2y2Zzw8jMeSJmXpaeDROrUUjrPlN+H3fsM=",
+        "lastModified": 1797602469,
+        "narHash": "sha256-AdSZJFKVA7LC1TxjZKWIi0aZ9W40ix2ASPqNGZmC5XM=",
         "owner": "mattpocock",
         "repo": "skills",
-        "rev": "61703f8f71d668e40369940cc95e0d758d02e67b",
+        "rev": "349eb107553f051004ac8fb48323ba4e0e804193",
         "type": "github"
       },
       "original": {
@@ -584,11 +584,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797322723,
-        "narHash": "sha256-QCCJMSojPBPQbT6RdS9X+o12KvQ429SFLjUj1D3/hls=",
+        "lastModified": 1797585618,
+        "narHash": "sha256-3y9gxZd/D8Pb63U/lonJGWemw9s+Df7cM/Lv8eKbajw=",
         "owner": "Mic92",
         "repo": "niks3",
-        "rev": "835171afe6a5ca5ecfce775925148a81528b9e83",
+        "rev": "51e30e3dfbd46b0954a885267737a8b1fe30cb6e",
         "type": "github"
       },
       "original": {
