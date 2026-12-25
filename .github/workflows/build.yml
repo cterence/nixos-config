@@ -71,7 +71,7 @@ jobs:
             os: ubuntu-26.04-arm
             attr: nixosConfigurations.free-oracle-arm-1.config.system.build.toplevel
           - host: macbook # Change this to your MacBook's name
-            os: macos-15
+            os: macos-latest
             attr: darwinConfigurations.macbook.system # Adjust to nixosConfigurations if actually running NixOS on it
       fail-fast: false
     concurrency:
