@@ -1,5 +1,9 @@
+{ self, ... }:
 {
   flake.aspects.docker = {
+    darwin = {
+      nixpkgs.overlays = [ self.overlays.gfxstream-pinned ];
+    };
     nixos = {
       virtualisation.docker = {
         enable = true;

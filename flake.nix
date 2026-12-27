@@ -91,6 +91,7 @@
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz";
     nixpkgs-emulationstation.url = "github:nixos/nixpkgs/845134719941b3a2087842eae23e521d67e35ad5";
+    nixpkgs-gfxstream-darwin.url = "github:nixos/nixpkgs/bee1171e669dc9ecb2062239e16aff353f08a928";
     nixpkgs-picard-darwin.url = "github:nixos/nixpkgs/5debd223fced1ca9c9e5d20d59f96b7144a25489";
     packages = {
       url = "path:./packages";

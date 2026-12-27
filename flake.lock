@@ -796,6 +796,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-gfxstream-darwin": {
+      "locked": {
+        "lastModified": 1797051703,
+        "narHash": "sha256-r3qtPGj6pJhP6VnCNq3gH/N4ORRZ9IY23Ufy5LhAb2o=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "bee1171e669dc9ecb2062239e16aff353f08a928",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "bee1171e669dc9ecb2062239e16aff353f08a928",
+        "type": "github"
+      }
+    },
     "nixpkgs-lib": {
       "locked": {
         "lastModified": 1795928076,
@@ -1099,6 +1115,7 @@
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_6",
         "nixpkgs-emulationstation": "nixpkgs-emulationstation",
+        "nixpkgs-gfxstream-darwin": "nixpkgs-gfxstream-darwin",
         "nixpkgs-picard-darwin": "nixpkgs-picard-darwin",
         "packages": "packages",
         "paperasse-skills": "paperasse-skills",
