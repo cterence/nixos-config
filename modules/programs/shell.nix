@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, self, ... }:
 {
   flake-file.inputs = {
     nix-index-database = {
@@ -9,6 +9,10 @@
       url = "github:Mic92/direnv-instant";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+  };
+
+  flake.aspects.shell.darwin = {
+    nixpkgs.overlays = [ self.overlays.gitstatus-pinned ];
   };
 
   flake.aspects.shell.homeManager =
