@@ -117,6 +117,14 @@ jobs:
           # the bump on the linux package actually building.
           nix run github:Mic92/nix-update -- vicu --flake --build --version skip --custom-dep appimage \
             || { git checkout origin/main -- packages/vicu/package.nix 2>/dev/null || git checkout -- packages/vicu/package.nix; echo "::warning title=vicu-linux::nix update failed, package skipped"; }
+      - name: Update vibe-desktop
+        env:
+          GITHUB_TOKEN: ${{ steps.generate-token.outputs.token }}
+          NIX_CONFIG: access-tokens = github.com=${{ steps.generate-token.outputs.token }}
+        run: |
+          # Refresh the AppImage hash after the darwin job bumps the version.
+          nix run github:Mic92/nix-update -- vibe-desktop --flake --build --version skip --custom-dep appimage \
+            || { git checkout origin/main -- packages/vibe-desktop/package.nix 2>/dev/null || git checkout -- packages/vibe-desktop/package.nix; echo "::warning title=vibe-desktop-linux::nix update failed, package skipped"; }
       - name: Commit and open PR
         env:
           GH_TOKEN: ${{ steps.generate-token.outputs.token }}

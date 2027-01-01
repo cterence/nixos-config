@@ -182,7 +182,7 @@ is authoritative:
 |--------------------|-----------|------------------------------------------------------------------------------|
 | `art`              | darwin    | ART raw image editor, repacked from the upstream DMG                          |
 | `todoist-electron` | darwin    | Todoist, patched + re-signed DMG                                              |
-| `vibe-desktop`     | darwin    | Mistral Vibe desktop app from the official GCS DMG (undmg)                    |
+| `vibe-desktop`     | darwin, linux (x86_64) | Mistral Vibe desktop app from official GCS DMG (undmg) and AppImage |
 | `vicu`             | darwin (arm64), linux (x86_64) | Vicu, Vikunja desktop client from upstream release DMG/AppImage |
 
 Exposed as `.#<name>` and via `pkgs.local.<name>` overlay.
@@ -194,7 +194,7 @@ automerge PR with `nix-update --flake --build`:
 
 | Package            | Version source                                             |
 |--------------------|-----------------------------------------------------------|
-| `vibe-desktop`     | GCS bucket JSON list API (highest semver `vibe-X.Y.Z.dmg`) |
+| `vibe-desktop`     | GCS bucket JSON list API (highest semver `vibe-X.Y.Z.dmg`; AppImage hash via the linux CI job) |
 | `todoist-electron` | `latest-mac.yml` electron-updater appcast                 |
 | `art`              | GitHub releases (nix-update auto-detect)                  |
 | `vicu`             | GitHub releases (nix-update auto-detect; AppImage hash via the linux CI job) |
