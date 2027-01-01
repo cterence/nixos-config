@@ -26,11 +26,11 @@
     "asd-ste100-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1798675543,
-        "narHash": "sha256-bP3KIR48UJfX9XL97zDMyH8QcayfWKezJpUlbvGM2fs=",
+        "lastModified": 1798764778,
+        "narHash": "sha256-DR+A/wcmmbboGaTvIuZAemgjnT6mQDk0nZJeMqlKYmY=",
         "owner": "danyuchn",
         "repo": "asd-ste100-skill",
-        "rev": "5451321367cdf32dfaafb019bc26c911b0b11821",
+        "rev": "8e30f772ef1fafca4d267a97827971cb20fed49c",
         "type": "github"
       },
       "original": {
@@ -427,11 +427,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798625128,
-        "narHash": "sha256-UJsOFe6Ii5MK8bjpIAvvWugGlc5MQIulBgBoJhVvVmI=",
+        "lastModified": 1798734104,
+        "narHash": "sha256-EBfOTNraBMMW7TN1BMB571D4r5aC3E7eRLOfl+CaSck=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "92be9b8251824b857fdc27ace1b413b00a3a53d3",
+        "rev": "74d075d0d6b249101f52b7c9c2ad9f3967442931",
         "type": "github"
       },
       "original": {
@@ -449,11 +449,11 @@
         "pre-commit-hooks": "pre-commit-hooks"
       },
       "locked": {
-        "lastModified": 1798698960,
-        "narHash": "sha256-DibeAyTsszgMbLmrPUBD19D4O3Yu4c6OWssTpU8gjxo=",
+        "lastModified": 1798796697,
+        "narHash": "sha256-T7ybUg7TDl8k1WATNlgl6hJYYZW1/Zk5Ka6cu6TqYOU=",
         "owner": "cterence",
         "repo": "homelab-gitops",
-        "rev": "09776d30d00f99c671e4614fb38a8c6f3b295dbe",
+        "rev": "a0b3cee73eddaa54bc7491f2eaa2a8893ed9ad26",
         "type": "github"
       },
       "original": {
@@ -523,11 +523,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1798708862,
-        "narHash": "sha256-z9L4Z82QuLVfNgQolYUc3DYiSfTL2CO/3V9zt44kUF8=",
+        "lastModified": 1798776771,
+        "narHash": "sha256-e4+iEKRHdc422ZxXpDYOyH3MiCwhgU0jB6FvkTGEX1o=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "7fd9a79bb16e1ce2b0276dc489aa00168353f8bb",
+        "rev": "0ba35a7cc90bde0fface5ade51b481387d23dcc6",
         "type": "github"
       },
       "original": {
@@ -709,11 +709,11 @@
         "nixpkgs": "nixpkgs_5"
       },
       "locked": {
-        "lastModified": 1798530607,
-        "narHash": "sha256-NdaCwYweILoRB5oQ0moIzKQt8jEG8iz5RITKekndzqk=",
+        "lastModified": 1798725720,
+        "narHash": "sha256-EgkMJOy9iMccn+naL02u+m4xc7aJwD2IvshuqCcWU2E=",
         "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "d53962be76d4a0852b24401eb6c65904cfb3b7fb",
+        "rev": "1f935ac7edd18a3a189d8e9cd81c19e7525dedd4",
         "type": "github"
       },
       "original": {
@@ -1216,11 +1216,11 @@
     "spf13-go-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1797704277,
-        "narHash": "sha256-N7qwkTY6DEKK5DP5nZR9oY3C9foPucaZsjAMpZKnHkw=",
+        "lastModified": 1798656675,
+        "narHash": "sha256-HIXSqpaKS03viymmzukLBlO8/rOTFxBtdN0SZYeuCR8=",
         "owner": "spf13",
         "repo": "go-skills",
-        "rev": "050ab39662451d0bba93f9ee01cee163b610e45d",
+        "rev": "9b389abc82dc6ce36c8eae1e8488e96bb64df025",
         "type": "github"
       },
       "original": {
